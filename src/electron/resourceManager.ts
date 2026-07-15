@@ -2,7 +2,7 @@ import osUtils from "os-utils";
 import fs from "fs";
 import os from "os";
 import { BrowserWindow } from "electron";
-import { ipcWebContentsSend } from "./util";
+import { ipcWebContentsSend } from "./util.js";
 const POLLING_INTERVAL = 500;
 
 export function pollResources(mainWindow: BrowserWindow) {

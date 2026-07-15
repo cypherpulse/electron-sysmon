@@ -1,15 +1,15 @@
-import { useEffect, useState } from 'react'
+import {  useState, useMemo } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import heroImg from './assets/hero.png'
 import './App.css'
+import { useStatistics } from './useStatistics'
 
 function App() {
-  const [count, setCount] = useState(0)
-
-  useEffect (() => {
-    window.electron.subscribeStatistics(stats => console.log(stats) )
-  },[])
+const [count, setCount] = useState(0)
+const statistics = useStatistics(10);
+const cpuUsage = useMemo(()=>statistics.map(stat => stat.cpuUsage),[])
+console.log(statistics);
 
   return (
     <>
