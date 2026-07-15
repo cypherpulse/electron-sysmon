@@ -1,4 +1,4 @@
-import { ipcMain, IpcMain, WebContents, webContents } from "electron";
+import { ipcMain, WebContents} from "electron";
 
 export function isDev(): boolean {
   return process.env.NODE_ENV == "development";
